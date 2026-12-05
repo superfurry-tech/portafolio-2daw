@@ -28,13 +28,15 @@ Los iconos son SVG de Bootstrap Icons, con licencia MIT incluida en `assets/img/
 
 ## Cómo verlo
 
+Versión pública: [https://superfurry-tech.github.io/portafolio-2daw/](https://superfurry-tech.github.io/portafolio-2daw/)
+
 Abrir `index.html` en un navegador. Los recursos deben conservarse dentro de sus carpetas para que los enlaces funcionen.
 
 ## Estado
 
 Comprobados en local el diseño responsive, los temas claro y oscuro, la persistencia del tema, los enlaces y la descarga del CV.
 
-Pendiente de publicación y de comprobar los enlaces, los recursos y la descarga del CV desde la URL definitiva.
+Publicado en GitHub Pages y comprobado su funcionamiento desde la URL pública.
 
 ## Uso de inteligencia artificial
 
