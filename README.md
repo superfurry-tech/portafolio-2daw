@@ -46,9 +46,9 @@ CORS permite únicamente el origen `https://superfurry-tech.github.io`. Por ello
 
 Comprobados en local el diseño responsive, los temas claro y oscuro, la persistencia del tema, los enlaces y la descarga del CV.
 
-La versión entregada está publicada en GitHub Pages. La primera versión del health check se verificó satisfactoriamente desde la URL pública. Las pruebas locales y simuladas cubren presentación, control por teclado, éxito, errores HTTP/JSON, conexión, timeout, hora y prevención de peticiones simultáneas.
+La versión definitiva está publicada en GitHub Pages mediante el commit `e40c532` y verificada satisfactoriamente en producción, incluidos los ajustes visuales, la comprobación automática y manual y la hora de última comprobación. La mejora del health check está finalizada.
 
-Pendiente únicamente de publicar y verificar desde GitHub Pages esta versión definitiva, con los últimos ajustes visuales y la comprobación manual.
+Las pruebas locales y simuladas cubren presentación, control por teclado, éxito, errores HTTP/JSON, conexión, timeout, hora y prevención de peticiones simultáneas.
 
 ## Uso de inteligencia artificial
 
