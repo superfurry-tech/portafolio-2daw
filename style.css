@@ -309,6 +309,49 @@ a:hover {
     flex-shrink: 0;
 }
 
+.disponibilidad-infraestructura {
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+.estado-infraestructura {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-texto-secundario);
+}
+
+.estado-infraestructura[data-estado]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #B78118;
+}
+
+.estado-infraestructura[data-estado="ok"]::before {
+    background-color: #398550;
+}
+
+:root[data-tema="oscuro"] .estado-infraestructura[data-estado="error"]::before {
+    background-color: #DCAA48;
+}
+
+:root[data-tema="oscuro"] .estado-infraestructura[data-estado="ok"]::before {
+    background-color: #79BF8D;
+}
+
+.detalle-infraestructura,
+.aviso-infraestructura {
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.aviso-infraestructura {
+    margin-top: 8px;
+}
+
 .texto-listapp .enlaces-proyecto {
     margin-top: 0;
     padding-top: 0;

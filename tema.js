@@ -39,4 +39,42 @@ document.addEventListener("DOMContentLoaded", function () {
             aplicarTema(temaSistema.matches ? "oscuro" : "claro");
         }
     });
+
+    async function comprobarInfraestructura() {
+        const estado = document.getElementById("estado-infraestructura");
+        const aviso = document.getElementById("aviso-infraestructura");
+        const controlador = new AbortController();
+        const espera = setTimeout(function () {
+            controlador.abort();
+        }, 5000);
+
+        try {
+            const respuesta = await fetch("https://lista.superfurri.com/lista-compra/health.php", {
+                method: "GET",
+                cache: "no-store",
+                credentials: "omit",
+                signal: controlador.signal
+            });
+
+            if (!respuesta.ok) {
+                throw new Error("Respuesta HTTP incorrecta");
+            }
+
+            const datos = await respuesta.json();
+            if (datos === null || datos.status !== "ok") {
+                throw new Error("Estado no verificado");
+            }
+
+            estado.dataset.estado = "ok";
+            estado.textContent = "Infraestructura operativa";
+        } catch {
+            estado.dataset.estado = "error";
+            estado.textContent = "Disponibilidad no verificada";
+            aviso.hidden = false;
+        } finally {
+            clearTimeout(espera);
+        }
+    }
+
+    comprobarInfraestructura();
 });
