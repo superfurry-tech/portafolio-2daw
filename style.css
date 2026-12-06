@@ -319,27 +319,33 @@ a:hover {
     align-items: center;
     gap: 8px;
     color: var(--color-texto-secundario);
+    font-size: 1rem;
+    font-weight: 600;
 }
 
 .estado-infraestructura[data-estado]::before {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: #B78118;
+    background-color: currentColor;
 }
 
-.estado-infraestructura[data-estado="ok"]::before {
-    background-color: #398550;
+.estado-infraestructura[data-estado="ok"] {
+    color: #276B3C;
 }
 
-:root[data-tema="oscuro"] .estado-infraestructura[data-estado="error"]::before {
-    background-color: #DCAA48;
+.estado-infraestructura[data-estado="error"] {
+    color: #805900;
 }
 
-:root[data-tema="oscuro"] .estado-infraestructura[data-estado="ok"]::before {
-    background-color: #79BF8D;
+:root[data-tema="oscuro"] .estado-infraestructura[data-estado="error"] {
+    color: #DCAA48;
+}
+
+:root[data-tema="oscuro"] .estado-infraestructura[data-estado="ok"] {
+    color: #79BF8D;
 }
 
 .detalle-infraestructura,
@@ -350,6 +356,56 @@ a:hover {
 
 .aviso-infraestructura {
     margin-top: 8px;
+}
+
+.detalle-infraestructura {
+    color: var(--color-texto);
+    font-size: 0.9rem;
+}
+
+#hora-infraestructura {
+    font-weight: 600;
+}
+
+.control-infraestructura {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 4px;
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.comprobar-infraestructura {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 0;
+    border: none;
+    background: none;
+    color: var(--color-enlace);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.comprobar-infraestructura svg {
+    width: 16px;
+    height: 16px;
+}
+
+.comprobar-infraestructura:hover,
+.comprobar-infraestructura:focus-visible {
+    text-decoration: underline;
+}
+
+.comprobar-infraestructura:disabled {
+    color: var(--color-texto-secundario);
+    cursor: wait;
+    text-decoration: none;
 }
 
 .texto-listapp .enlaces-proyecto {

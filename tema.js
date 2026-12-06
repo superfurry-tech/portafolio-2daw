@@ -40,9 +40,21 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    const estado = document.getElementById("estado-infraestructura");
+    const aviso = document.getElementById("aviso-infraestructura");
+    const hora = document.getElementById("hora-infraestructura");
+    const comprobar = document.getElementById("comprobar-infraestructura");
+
     async function comprobarInfraestructura() {
-        const estado = document.getElementById("estado-infraestructura");
-        const aviso = document.getElementById("aviso-infraestructura");
+        if (comprobar.disabled) {
+            return;
+        }
+
+        comprobar.disabled = true;
+        estado.dataset.estado = "comprobando";
+        estado.textContent = "Comprobando infraestructura…";
+        aviso.hidden = true;
+
         const controlador = new AbortController();
         const espera = setTimeout(function () {
             controlador.abort();
@@ -73,8 +85,14 @@ document.addEventListener("DOMContentLoaded", function () {
             aviso.hidden = false;
         } finally {
             clearTimeout(espera);
+            const fecha = new Date();
+            hora.dateTime = fecha.toISOString();
+            hora.textContent = [fecha.getHours(), fecha.getMinutes(), fecha.getSeconds()]
+                .map(numero => String(numero).padStart(2, "0")).join(":");
+            comprobar.disabled = false;
         }
     }
 
+    comprobar.addEventListener("click", comprobarInfraestructura);
     comprobarInfraestructura();
 });

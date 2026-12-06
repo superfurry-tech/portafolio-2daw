@@ -34,9 +34,11 @@ Abrir `index.html` en un navegador. Los recursos deben conservarse dentro de sus
 
 ## Health check de infraestructura
 
-El [endpoint público de ListApp](https://lista.superfurri.com/lista-compra/health.php) comprueba la conexión a MariaDB mediante `SELECT 1`, sin acceder a las listas familiares. El indicador de «Infraestructura propia» realiza una petición GET por carga, sin caché y con un timeout de 5 segundos.
+El [endpoint público de ListApp](https://lista.superfurri.com/lista-compra/health.php) comprueba la conexión a MariaDB mediante `SELECT 1`, sin acceder a las listas familiares. El indicador de «Infraestructura propia» realiza una petición GET automática al cargar y permite repetirla mediante «Comprobar ahora». Cada petición evita la caché y tiene un timeout de 5 segundos; no hay peticiones periódicas ni simultáneas.
 
-Muestra «Comprobando disponibilidad…», «Infraestructura operativa» (verde) o «Disponibilidad no verificada» (ámbar). Solo considera un éxito una respuesta HTTP correcta con JSON `{"status":"ok"}`. Un fallo no implica que el servidor esté apagado; se informa de posibles bloqueos temporales de IP durante los partidos de LaLiga, sin atribuirles necesariamente la causa.
+Muestra «Comprobando infraestructura…» en gris, «Infraestructura operativa» (verde) o «Disponibilidad no verificada» (ámbar). Solo considera un éxito una respuesta HTTP correcta con JSON `{"status":"ok"}`. Un fallo no implica que el servidor esté apagado; se informa de posibles bloqueos temporales de IP durante los partidos de LaLiga, sin atribuirles necesariamente la causa.
+
+El estado utiliza texto en seminegrita y puntos de 10 px, con colores adaptados a ambos temas. Debajo de las tecnologías se muestran la hora de finalización (HH:mm:ss), destacada en seminegrita, y el botón con icono de actualización, deshabilitado durante la petición. La hora se actualiza tanto al acertar como al fallar.
 
 CORS permite únicamente el origen `https://superfurry-tech.github.io`. Por ello, desde localhost la comprobación no se verifica aunque el endpoint esté operativo.
 
@@ -44,9 +46,9 @@ CORS permite únicamente el origen `https://superfurry-tech.github.io`. Por ello
 
 Comprobados en local el diseño responsive, los temas claro y oscuro, la persistencia del tema, los enlaces y la descarga del CV.
 
-La versión entregada está publicada en GitHub Pages y comprobada desde la URL pública. Para el health check se han superado las pruebas locales de presentación y las simulaciones de éxito, errores HTTP/JSON, conexión y timeout; también se ha comprobado el acceso directo al endpoint.
+La versión entregada está publicada en GitHub Pages. La primera versión del health check se verificó satisfactoriamente desde la URL pública. Las pruebas locales y simuladas cubren presentación, control por teclado, éxito, errores HTTP/JSON, conexión, timeout, hora y prevención de peticiones simultáneas.
 
-Pendiente de verificar el funcionamiento integrado del indicador desde GitHub Pages tras publicar la mejora.
+Pendiente únicamente de publicar y verificar desde GitHub Pages esta versión definitiva, con los últimos ajustes visuales y la comprobación manual.
 
 ## Uso de inteligencia artificial
 
